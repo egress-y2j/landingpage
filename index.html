@@ -43,7 +43,7 @@ position:relative;width:100%;background:var(--bg);color:var(--tx);font:16px/1.6 
 .eg-hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:96px 24px 48px;border-bottom:1px solid var(--line)}
 .eg-wave{position:absolute;inset:0;width:100%;height:100%}
 .eg-hero>*:not(canvas){position:relative}
-.eg-name{font:clamp(4rem,19vw,18rem)/.85 var(--hd);letter-spacing:-.04em;margin:0 0 28px;text-transform:uppercase;transition:text-shadow .05s}
+.eg-name{font:clamp(4rem,19vw,18rem)/.85 var(--hd);letter-spacing:-.04em;margin:0 0 28px;text-transform:none;transition:text-shadow .05s}
 .eg-name.g{text-shadow:7px 0 var(--red),-7px 0 #fff3}
 @media(max-width:700px){.eg:before{animation:none}}
 .eg-tag{display:grid;gap:2px;max-width:640px;font:15px/1.5 var(--mo)}
@@ -165,7 +165,7 @@ position:relative;width:100%;background:var(--bg);color:var(--tx);font:16px/1.6 
     <span>Based in Vienna, Austria</span>
   </div>
   <div class="eg-cta">
-    <a class="eg-btn p" href="#eg-music">Listen in</a>
+    <a class="eg-btn p" href="#eg-music">Listen</a>
     <a class="eg-btn" href="#eg-booking">Booking</a>
   </div>
   <div class="eg-so-row" style="margin-top:28px" data-so></div>
@@ -185,12 +185,13 @@ position:relative;width:100%;background:var(--bg);color:var(--tx);font:16px/1.6 
   <div class="eg-mixes">
     <div class="eg-stage eg-yt" id="eg-mixstage"></div>
     <div><ul class="eg-mixlist" id="eg-mixlist"></ul>
-    <p style="margin-top:20px"><a id="eg-ytall" href="#" target="_blank" rel="noopener">All mixes on YouTube</a></p></div>
+    <p style="margin-top:20px"><a id="eg-ytall" href="#" target="_blank" rel="noopener">Link to my YouTube</a></p></div>
   </div>
 </section></div>
 
 <section class="eg-sec" id="eg-events">
   <h2>Events</h2>
+  <p class="eg-mu">More event history and profile details on <a href="https://de.ra.co/dj/egress" target="_blank" rel="noopener">Resident Advisor</a>.</p>
   <div id="eg-up"></div>
   <details id="eg-pastbox"><summary>Past shows</summary><div id="eg-past"></div></details>
 </section>
@@ -216,7 +217,7 @@ position:relative;width:100%;background:var(--bg);color:var(--tx);font:16px/1.6 
 </section></div>
 
 <div class="eg-band"><section class="eg-sec" id="eg-booking" style="border:0">
-  <h2>Booking</h2>
+  <h2>Booking &amp; Contact</h2>
   <div class="eg-grid">
     <div><h3>Booking</h3><p class="eg-mu">Clubs, festivals, promoters: include date, venue and format (live set or DJ set).</p></div>
     <div><h3>General enquiries</h3><p class="eg-mu">Press, collaborations, questions about the music.</p></div>
@@ -248,9 +249,9 @@ var CFG={
  bpm:150, /* Tempo deiner Sets: die Wellen pulsieren im Takt */
  social:[["YT","YouTube","https://www.youtube.com/@egress_live"],["IG","Instagram","https://www.instagram.com/egress_live/"],["SC","SoundCloud","https://soundcloud.com/egress_live"],["BC","Bandcamp","https://egressbunker.bandcamp.com/"],["RA","Resident Advisor","https://de.ra.co/dj/egress"],["SP","Spotify","https://open.spotify.com/intl-de/artist/44mQN9Vkp4Exa1KRfN2L1Q?si=4sTMvye9S3y_Ip29hi6juQ"]],
  /* Player-Adresse (src) aus dem "Einbetten"-Dialog der Plattform kopieren. Leer = "Player folgt" */
- release:{title:"This is Egress",meta:"Releases &amp; selected tracks",players:[{label:"Spotify",src:"https://open.spotify.com/embed/playlist/0Ek9vh5bLBzHRYGAeIVFLt?utm_source=generator&theme=0&si=5664377d0ae04735",h:352},{label:"SoundCloud",src:"https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/playlists/soundcloud%253Aplaylists%253A2342817885&color=%23d8281c&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true",h:450},{label:"Bandcamp",src:"https://bandcamp.com/EmbeddedPlayer/track=601567403/size=large/bgcol=1e1e1e/linkcol=d8281c/tracklist=false/transparent=true/",h:442}]},
+ release:{title:"This is Egress",meta:"Releases &amp; selected tracks",players:[{label:"SoundCloud",src:"https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/playlists/soundcloud%253Aplaylists%253A2342817885&color=%23d8281c&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true",h:450},{label:"Bandcamp",src:"https://bandcamp.com/EmbeddedPlayer/album=3713366066/size=large/bgcol=1e1e1e/linkcol=d8281c/artwork=small/transparent=true/",h:241}]},
  /* id = die Zeichen nach "v=" in der YouTube-Adresse. Leer = "Video folgt" · thumb = lokales Vorschaubild in assets/ */
- mixes:[{id:"nhfs1EZpM94",start:2785,title:"Mix 1",meta:"Live Set",thumb:"assets/mix-1.jpg"},{id:"jjO9cPnmIfU",start:12008,title:"Mix 2",meta:"Live Set",thumb:"assets/mix-2.jpg"}],
+ mixes:[{id:"nhfs1EZpM94",start:2785,title:"Hard Techno Mix at Prisma KitKat Berlin",meta:"Live Set",thumb:"assets/mix-1.jpg"},{id:"jjO9cPnmIfU",start:12008,title:"All Morning Long Set",meta:"Live Set",thumb:"assets/mix-2.jpg"}],
  ytChannel:"https://www.youtube.com/@egress_live",
  /* Datum als JJJJ-MM-TT · tickets leer = kein Button · sold:true = ausverkauft · note = Zusatzzeile, optional */
  events:[
@@ -301,7 +302,7 @@ var CFG={
   {d:"2023-09-20",club:"Ponyhof",city:"Vienna",note:"Cheval Fatale"},
   {d:"2023-06-10",club:"Weberknecht",city:"Vienna",note:"Hidden Society · Mainfloor"},
   {d:"2023-02-24",club:"FLEX",city:"Vienna",note:"Hidden Society · Mainfloor"}],
- photo:"https://images.squarespace-cdn.com/content/690a7dad5712597b7da9421e/c45307d2-003c-4a0a-a3da-63de5eeeb040/photo_2026-12-08_11-38-36.jpg?content-type=image%2Fjpeg", /* Bild-Adresse, leer = Platzhalter */
+ photo:"assets/artist-1.jpg", /* Bild-Adresse, leer = Platzhalter */
  shop:{live:false,items:[{title:"Music",text:"Downloads and releases",url:"",price:""},{title:"Plugins",text:"VST plugins",url:"",price:""}]}
 };
 /* ======================= */
