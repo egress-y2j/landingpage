@@ -67,12 +67,13 @@ position:relative;width:100%;background:var(--bg);color:var(--tx);font:16px/1.6 
 .eg-stage.bc-fit{max-width:700px;background:transparent;border:0}
 .eg-stage.bc-fit .eg-fac,.eg-stage.bc-fit iframe{border:1px solid var(--line);background:var(--slab)}
 .eg-fac{position:absolute;inset:0;width:100%;height:100%;display:grid;place-content:center;gap:12px;text-align:center;background:repeating-linear-gradient(0deg,#0000 0 3px,#0003 3px 4px),var(--slab);border:0;color:var(--tx);cursor:pointer;padding:16px;overflow:hidden}
-.eg-fac img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;pointer-events:none}
+.eg-fac img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.65;pointer-events:none}
 .eg-fac>*:not(img){position:relative;z-index:1}
-.eg-fac i{display:block;width:72px;height:72px;margin:0 auto;border:2px solid var(--tx);position:relative}
+.eg-fac i{display:block;width:72px;height:72px;margin:0 auto;border:2px solid var(--tx);background:rgba(21,21,21,.72);position:relative}
 .eg-fac i:after{content:"";position:absolute;left:28px;top:20px;border-left:20px solid var(--red);border-top:14px solid transparent;border-bottom:14px solid transparent}
 .eg-fac:hover i{border-color:var(--red)}
-.eg-fac small{font:12px var(--mo);color:var(--mu);max-width:44ch}
+.eg-fac-txt{display:grid;gap:4px;padding:12px 18px;background:rgba(30,30,30,.82);border:1px solid var(--line);backdrop-filter:blur(4px);max-width:46ch;margin:0 auto}
+.eg-fac small{font:12px var(--mo);color:#c4c1ba;max-width:44ch}
 .eg-off{position:absolute;inset:0;display:grid;place-content:center;font:13px var(--mo);color:var(--mu);text-align:center;padding:16px}
 .eg-tabs{display:flex;gap:0;margin-bottom:-1px}
 .eg-tabs button{font:13px var(--mo);padding:10px 18px;background:none;border:1px solid var(--line);border-bottom:0;color:var(--mu);cursor:pointer}
@@ -179,6 +180,7 @@ position:relative;width:100%;background:var(--bg);color:var(--tx);font:16px/1.6 
   <div class="eg-rel">
     <div><h3 id="eg-reltitle"></h3><p class="eg-mu" id="eg-relmeta"></p></div>
     <div><div class="eg-tabs" role="tablist" id="eg-reltabs"></div><div class="eg-stage" id="eg-relstage"></div></div>
+    <p class="eg-mu">Listen in <a href="https://www.youtube.com/@egress_live" target="_blank" rel="noopener">YouTube</a>, <a href="https://open.spotify.com/intl-de/artist/44mQN9Vkp4Exa1KRfN2L1Q?si=4sTMvye9S3y_Ip29hi6juQ" target="_blank" rel="noopener">Spotify</a>, <a href="https://soundcloud.com/egress_live" target="_blank" rel="noopener">Soundcloud</a> &amp; <a href="https://egressbunker.bandcamp.com/" target="_blank" rel="noopener">Bandcamp</a></p>
   </div>
 </section>
 
@@ -252,7 +254,7 @@ var CFG={
  assetVersion:"2", /* Bei neuen Bildern in assets/ einfach hochzählen (z.B. "3"), damit Browser sofort die neuen Fotos laden */ /* Tempo deiner Sets: die Wellen pulsieren im Takt */
  social:[["YT","YouTube","https://www.youtube.com/@egress_live"],["IG","Instagram","https://www.instagram.com/egress_live/"],["SC","SoundCloud","https://soundcloud.com/egress_live"],["BC","Bandcamp","https://egressbunker.bandcamp.com/"],["RA","Resident Advisor","https://de.ra.co/dj/egress"],["SP","Spotify","https://open.spotify.com/intl-de/artist/44mQN9Vkp4Exa1KRfN2L1Q?si=4sTMvye9S3y_Ip29hi6juQ"]],
  /* Player-Adresse (src) aus dem "Einbetten"-Dialog der Plattform kopieren. Leer = "Player folgt" */
- release:{title:"This is Egress",meta:"Releases & selected tracks",players:[{label:"SoundCloud",src:"https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/playlists/soundcloud%253Aplaylists%253A2342817885&color=%23d8281c&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true",h:450},{label:"Bandcamp",src:"https://bandcamp.com/EmbeddedPlayer/album=3713366066/size=large/bgcol=1e1e1e/linkcol=d8281c/artwork=small/transparent=true/",h:241}]},
+ release:{title:"This is Egress",meta:"Releases & selected tracks",players:[{label:"SoundCloud",src:"https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/playlists/soundcloud%253Aplaylists%253A2342817885&color=%23d8281c&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true",h:450,thumb:"assets/player-sc.jpg"},{label:"Bandcamp",src:"https://bandcamp.com/EmbeddedPlayer/album=3713366066/size=large/bgcol=1e1e1e/linkcol=d8281c/artwork=small/transparent=true/",h:241,thumb:"assets/player-bc.jpg"}]},
  /* id = die Zeichen nach "v=" in der YouTube-Adresse. Leer = "Video folgt" · thumb = lokales Vorschaubild in assets/ */
  mixes:[{id:"nhfs1EZpM94",start:2785,title:"Hard Techno Mix at Prisma KitKat Berlin",meta:"Live Set",thumb:"assets/mix-1.jpg"},{id:"jjO9cPnmIfU",start:12008,title:"All Morning Long Set",meta:"Live Set",thumb:"assets/mix-2.jpg"}],
  ytChannel:"https://www.youtube.com/@egress_live",
@@ -323,12 +325,12 @@ $("#eg-ytall").href=CFG.ytChannel;
 function stage(box,o){
  if(!o.src){box.innerHTML='<div class="eg-off">'+T(o.off)+'</div>';return}
  var img=o.thumb?'<img src="'+E(V(o.thumb))+'" alt="'+E(o.title)+'" loading="eager">':"";
- box.innerHTML='<button class="eg-fac" type="button">'+img+'<i></i><b>'+E(o.title)+'</b><small>Click to load the player from '+E(o.label)+'. This sends data to the provider.</small></button>';
+ box.innerHTML='<button class="eg-fac" type="button">'+img+'<i></i><span class="eg-fac-txt"><b>'+E(o.title)+'</b><small>Click to load the player from '+E(o.label)+'. This sends data to the provider.</small></span></button>';
  $("button",box).onclick=function(){box.innerHTML='<iframe src="'+E(o.src)+'" title="'+E(o.title)+'" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>'}}
 /* Release */
 var rp=CFG.release.players,rt=$("#eg-reltabs"),rs=$("#eg-relstage");
 $("#eg-reltitle").textContent=CFG.release.title;$("#eg-relmeta").innerHTML=T(CFG.release.meta);
-function showRel(i){$$("button",rt).forEach(function(b,j){b.setAttribute("aria-selected",i===j)});rs.style.minHeight=rp[i].h+"px";rs.classList.toggle("bc-fit",rp[i].label==="Bandcamp");stage(rs,{src:rp[i].src,label:rp[i].label,title:rp[i].label+" – "+CFG.release.title,off:"Player coming soon."})}
+function showRel(i){$$("button",rt).forEach(function(b,j){b.setAttribute("aria-selected",i===j)});rs.style.minHeight=rp[i].h+"px";rs.classList.toggle("bc-fit",rp[i].label==="Bandcamp");stage(rs,{src:rp[i].src,label:rp[i].label,title:rp[i].label+" – "+CFG.release.title,thumb:rp[i].thumb,off:"Player coming soon."})}
 rp.forEach(function(p,i){var b=document.createElement("button");b.type="button";b.textContent=p.label;b.setAttribute("role","tab");b.onclick=function(){showRel(i)};rt.appendChild(b)});showRel(0);
 /* Mixes */
 var ml=$("#eg-mixlist");
