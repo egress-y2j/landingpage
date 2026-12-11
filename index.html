@@ -248,7 +248,8 @@ position:relative;width:100%;background:var(--bg);color:var(--tx);font:16px/1.6 
 (function(){
 /* ===== HIER ÄNDERN ===== */
 var CFG={
- bpm:150, /* Tempo deiner Sets: die Wellen pulsieren im Takt */
+ bpm:150,
+ assetVersion:"2", /* Bei neuen Bildern in assets/ einfach hochzählen (z.B. "3"), damit Browser sofort die neuen Fotos laden */ /* Tempo deiner Sets: die Wellen pulsieren im Takt */
  social:[["YT","YouTube","https://www.youtube.com/@egress_live"],["IG","Instagram","https://www.instagram.com/egress_live/"],["SC","SoundCloud","https://soundcloud.com/egress_live"],["BC","Bandcamp","https://egressbunker.bandcamp.com/"],["RA","Resident Advisor","https://de.ra.co/dj/egress"],["SP","Spotify","https://open.spotify.com/intl-de/artist/44mQN9Vkp4Exa1KRfN2L1Q?si=4sTMvye9S3y_Ip29hi6juQ"]],
  /* Player-Adresse (src) aus dem "Einbetten"-Dialog der Plattform kopieren. Leer = "Player folgt" */
  release:{title:"This is Egress",meta:"Releases & selected tracks",players:[{label:"SoundCloud",src:"https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/playlists/soundcloud%253Aplaylists%253A2342817885&color=%23d8281c&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true",h:450},{label:"Bandcamp",src:"https://bandcamp.com/EmbeddedPlayer/album=3713366066/size=large/bgcol=1e1e1e/linkcol=d8281c/artwork=small/transparent=true/",h:241}]},
@@ -310,6 +311,7 @@ var CFG={
 /* ======================= */
 var R=document.getElementById("eg-top"),$=function(s,c){return(c||R).querySelector(s)},$$=function(s,c){return[].slice.call((c||R).querySelectorAll(s))};
 var E=function(s){return String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")};
+var V=function(u){if(!u||!CFG.assetVersion||!/^assets\//.test(u))return u;return u+(u.indexOf("?")>-1?"&":"?")+"v="+encodeURIComponent(CFG.assetVersion)};
 var T=E;
 var bg=$("#eg-burger"),lk=$("#eg-links");bg.onclick=function(){var o=lk.classList.toggle("open");bg.setAttribute("aria-expanded",o)};
 lk.onclick=function(){lk.classList.remove("open");bg.setAttribute("aria-expanded","false")};
@@ -320,7 +322,7 @@ $("#eg-ytall").href=CFG.ytChannel;
 /* Click-to-load Player (erst nach Klick werden Daten an die Plattform gesendet) */
 function stage(box,o){
  if(!o.src){box.innerHTML='<div class="eg-off">'+T(o.off)+'</div>';return}
- var img=o.thumb?'<img src="'+E(o.thumb)+'" alt="'+E(o.title)+'" loading="eager">':"";
+ var img=o.thumb?'<img src="'+E(V(o.thumb))+'" alt="'+E(o.title)+'" loading="eager">':"";
  box.innerHTML='<button class="eg-fac" type="button">'+img+'<i></i><b>'+E(o.title)+'</b><small>Click to load the player from '+E(o.label)+'. This sends data to the provider.</small></button>';
  $("button",box).onclick=function(){box.innerHTML='<iframe src="'+E(o.src)+'" title="'+E(o.title)+'" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>'}}
 /* Release */
@@ -343,7 +345,7 @@ function renderEvents(){var now=new Date(),loc="en-GB",up=[],pa=[];
  $("#eg-up").innerHTML=up.length?up.map(function(e){return row(e)}).join(""):'<p class="eg-mu">'+"No upcoming shows. Follow on Instagram for updates."+'</p>';
  var py="";$("#eg-past").innerHTML=pa.map(function(e){var y=e.d.slice(0,4),h=y!==py?'<h3 class="eg-yr">'+y+'</h3>':"";py=y;return h+row(e,1)}).join("");$("#eg-pastbox").style.display=pa.length?"":"none"}
 /* About / Press / Shop */
-if(CFG.photo)$("#eg-photo").innerHTML='<img src="'+E(CFG.photo)+'" alt="Egress" loading="lazy">';
+if(CFG.photo)$("#eg-photo").innerHTML='<img src="'+E(V(CFG.photo))+'" alt="Egress" loading="lazy">';
 $("#eg-shopgrid").innerHTML=CFG.shop.items.map(function(i){var on=CFG.shop.live&&i.url;
  return'<div><div><h3>'+T(i.title)+'</h3><p class="eg-mu">'+T(i.text)+'</p></div>'+(on?'<a class="eg-btn p" href="'+E(i.url)+'" target="_blank" rel="noopener">'+E(i.price||"Shop")+'</a>':'<span class="eg-lock">Coming soon</span>')+'</div>'}).join("");
 /* Hero: fließende Wellen im Takt */
