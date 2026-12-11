@@ -59,6 +59,7 @@ position:relative;width:100%;background:var(--bg);color:var(--tx);font:16px/1.6 
 .eg-band .eg-sec{border:0}
 .eg h2{font:clamp(2.6rem,7vw,5rem)/1 var(--hd);text-transform:none;margin:0 0 40px;letter-spacing:-.03em;color:var(--tx)}
 .eg h3{font:600 15px var(--mo);margin:0 0 8px}
+#eg-reltitle a:hover{color:var(--red)}
 .eg p{margin:0 0 14px;max-width:62ch}
 .eg-mu{color:var(--mu)}
 .eg-stage{position:relative;background:var(--slab);border:1px solid var(--line);min-height:160px}
@@ -178,9 +179,8 @@ position:relative;width:100%;background:var(--bg);color:var(--tx);font:16px/1.6 
 <section class="eg-sec" id="eg-music">
   <h2>Music</h2>
   <div class="eg-rel">
-    <div><h3 id="eg-reltitle"></h3><p class="eg-mu" id="eg-relmeta"></p></div>
+    <div><h3 id="eg-reltitle">Listen in <a href="https://www.youtube.com/@egress_live" target="_blank" rel="noopener">YouTube</a>, <a href="https://open.spotify.com/intl-de/artist/44mQN9Vkp4Exa1KRfN2L1Q?si=4sTMvye9S3y_Ip29hi6juQ" target="_blank" rel="noopener">Spotify</a>, <a href="https://soundcloud.com/egress_live" target="_blank" rel="noopener">Soundcloud</a> &amp; <a href="https://egressbunker.bandcamp.com/" target="_blank" rel="noopener">Bandcamp</a></h3><p class="eg-mu" id="eg-relmeta"></p></div>
     <div><div class="eg-tabs" role="tablist" id="eg-reltabs"></div><div class="eg-stage" id="eg-relstage"></div></div>
-    <p class="eg-mu">Listen in <a href="https://www.youtube.com/@egress_live" target="_blank" rel="noopener">YouTube</a>, <a href="https://open.spotify.com/intl-de/artist/44mQN9Vkp4Exa1KRfN2L1Q?si=4sTMvye9S3y_Ip29hi6juQ" target="_blank" rel="noopener">Spotify</a>, <a href="https://soundcloud.com/egress_live" target="_blank" rel="noopener">Soundcloud</a> &amp; <a href="https://egressbunker.bandcamp.com/" target="_blank" rel="noopener">Bandcamp</a></p>
   </div>
 </section>
 
@@ -329,7 +329,7 @@ function stage(box,o){
  $("button",box).onclick=function(){box.innerHTML='<iframe src="'+E(o.src)+'" title="'+E(o.title)+'" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>'}}
 /* Release */
 var rp=CFG.release.players,rt=$("#eg-reltabs"),rs=$("#eg-relstage");
-$("#eg-reltitle").textContent=CFG.release.title;$("#eg-relmeta").innerHTML=T(CFG.release.meta);
+$("#eg-relmeta").innerHTML=T(CFG.release.meta);
 function showRel(i){$$("button",rt).forEach(function(b,j){b.setAttribute("aria-selected",i===j)});rs.style.minHeight=rp[i].h+"px";rs.classList.toggle("bc-fit",rp[i].label==="Bandcamp");stage(rs,{src:rp[i].src,label:rp[i].label,title:rp[i].label+" – "+CFG.release.title,thumb:rp[i].thumb,off:"Player coming soon."})}
 rp.forEach(function(p,i){var b=document.createElement("button");b.type="button";b.textContent=p.label;b.setAttribute("role","tab");b.onclick=function(){showRel(i)};rt.appendChild(b)});showRel(0);
 /* Mixes */
